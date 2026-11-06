@@ -1,16 +1,20 @@
+using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.PS5;
 
 public class TouchPad : MonoBehaviour
 {
 
-    [SerializeField] private GameObject box;
-    private int speed = 5;
-
+    //[SerializeField] private GameObject box;
+    private Camera cam;
+    [SerializeField]private int speed = 300;
+    [SerializeField]private MineDeector mineDetector;
+    DualSenseGamepad mainPad;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-
+        cam = Camera.main;
     }
 
     // Update is called once per frame
@@ -21,14 +25,18 @@ public class TouchPad : MonoBehaviour
         {
             //box.SetActive(false);
         }
+        mainPad = pad;
+
+       // pad.SetLightBarColor(new Color(Mathf.Abs(Mathf.Sin(Time.deltaTime)),255, 23));
 
         PS5TouchControl touch0 = pad.touches[0];
         PS5TouchControl touch1 = pad.touches[1];
 
-        TouchPhase phase = (TouchPhase)touch0.phase;
+        UnityEngine.TouchPhase phase = (UnityEngine.TouchPhase)touch0.phase;
 
-        if (phase == TouchPhase.Ended || phase == TouchPhase.Canceled)
+        if (phase == UnityEngine.TouchPhase.Ended || phase == UnityEngine.TouchPhase.Canceled)
         {
+            //pad.SetLightBarColor(Color.yellow);
             return;
         }
 
@@ -36,7 +44,49 @@ public class TouchPad : MonoBehaviour
         Vector2 position = touch0.position.ReadValue();
         Vector2 delta = touch0.delta;
 
-        box.transform.position = new Vector3(position.x * speed,position.y * speed * -1,0);
+        Vector3 pos = cam.WorldToScreenPoint(transform.position);
+        Vector3 boxpos = new Vector3(pos.x + delta.x * speed, pos.y + delta.y * -speed,pos.z);
+        transform.position = cam.ScreenToWorldPoint(boxpos);
+
+        //pad.SetLightBarColor(new Color(transform.position.x,transform.position.y,100));
+        
+
+        /*if(phase == TouchPhase.Began)
+        {
+            pad.SetLightBarColor(new Color(255, 255, 40, Mathf.Sin(Time.deltaTime)));
+        }*/
 
     }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("Mine"))
+        {
+            this.gameObject.SetActive(false);
+        }
+    }
+
+
+    private void OnEnable()
+    {
+        mineDetector.OnCollided += HandleCollision;
+        mineDetector.OnNoCollided += HandleNoCollision;
+    }
+
+    private void HandleNoCollision()
+    {
+        mainPad.SetLightBarColor(Color.green);
+    }
+
+    private void HandleCollision()
+    {
+        mainPad.SetLightBarColor(Color.red);
+    }
+
+    private void OnDisable()
+    {
+        mineDetector.OnCollided -= HandleCollision;
+        mineDetector.OnNoCollided -= HandleNoCollision;
+    }
+
 }
