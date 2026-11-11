@@ -10,7 +10,7 @@ public class TouchPad : MonoBehaviour
     private Camera cam;
     [SerializeField]private int speed = 300;
     [SerializeField]private MineDeector mineDetector;
-    DualSenseGamepad mainPad;
+    public DualSenseGamepad mainPad;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -48,7 +48,7 @@ public class TouchPad : MonoBehaviour
         Vector3 boxpos = new Vector3(pos.x + delta.x * speed, pos.y + delta.y * -speed,pos.z);
         transform.position = cam.ScreenToWorldPoint(boxpos);
 
-        pad.SetLightBarColor(new Color(transform.position.x,transform.position.y,100));
+        //pad.SetLightBarColor(new Color(transform.position.x,transform.position.y,100));
         
 
         /*if(phase == TouchPhase.Began)
@@ -58,22 +58,22 @@ public class TouchPad : MonoBehaviour
 
     }
 
-    private void OnCollisionEnter(Collision collision)
+    /*private void OnCollisionEnter(Collision collision)
     {
         if (collision.gameObject.CompareTag("Mine"))
         {
             this.gameObject.SetActive(false);
         }
-    }
+    }*/
 
 
-    private void OnEnable()
+    /*private void OnEnable()
     {
         mineDetector.OnCollided += HandleCollision;
         mineDetector.OnNoCollided += HandleNoCollision;
-    }
+    }*/
 
-    private void HandleNoCollision()
+ /*   private void HandleNoCollision()
     {
         mainPad.SetLightBarColor(Color.green);
     }
@@ -82,11 +82,11 @@ public class TouchPad : MonoBehaviour
     {
         mainPad.SetLightBarColor(Color.red);
     }
-
-    private void OnDisable()
+*/
+   /* private void OnDisable()
     {
         mineDetector.OnCollided -= HandleCollision;
         mineDetector.OnNoCollided -= HandleNoCollision;
     }
-
+*/
 }

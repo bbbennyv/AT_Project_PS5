@@ -1,39 +1,68 @@
-using System;
 using UnityEngine;
 using UnityEngine.InputSystem.PS5;
+using System;
 
 public class MineDeector : MonoBehaviour
 {
-    public event Action OnCollided;
-    public event Action OnNoCollided;
 
-    private bool in_range = false;
-    private void Update()
+    public event Action OnMineTriggered;
+    [SerializeField] AudioSource audioSource;
+    private float Maxdetectrange = 6f;
+    private float triggerRadius = 1f;
+
+    private Color farColour = Color.green;
+    private Color nearColour = Color.red;
+
+    private TouchPad touchpad;
+    private DualSenseGamepad senseGamepad;
+    private void Awake()
     {
-        //var pad = DualSenseGamepad.GetBySlotIndex(0);
-        
-
+        touchpad = GetComponent<TouchPad>();
     }
 
 
-    private void OnCollisionEnter(Collision collision)
+    private bool triggered;
+
+    private void LateUpdate()
     {
-        if (collision.gameObject.CompareTag("Mine"))
+        senseGamepad = touchpad.mainPad;
+        float nearest = GetNearestMine();
+        float closeness = 1f - Mathf.Clamp01(nearest / Maxdetectrange);
+    
+        Color c = Color.Lerp(farColour, nearColour, closeness);
+
+        //Add colour changing logic via function
+        senseGamepad.SetLightBarColor(c);
+        audioSource.gamepadSpeakerOutputType = GamepadSpeakerOutputType.Vibration;
+        audioSource.panStereo = 0f;
+        //SetColourLightBar(c);
+
+        if (nearest <= triggerRadius && !triggered)
         {
-            in_range = true;
-            OnCollided?.Invoke();
+            triggered = true;
+            OnMineTriggered?.Invoke();
+        }
+        else if (nearest > triggerRadius)
+        {
+            triggered = false;
+            audioSource.PlayOnGamepad(senseGamepad.slotIndex);
         }
     }
-
-    private void OnCollisionExit(Collision collision)
+    private float GetNearestMine()
     {
-        if (collision.gameObject.CompareTag("Mine"))
+        float bestsqr = float.MaxValue;
+        Vector2 p = transform.position;
+
+        foreach (var mine in Mine.All)
         {
-            in_range = false;
-            OnNoCollided?.Invoke();
+            Vector2 m = mine.transform.position;
+            float sqr = (m - p).sqrMagnitude;
+            if (sqr < bestsqr)
+            {
+                bestsqr = sqr;
+            }
         }
+        return Mathf.Sqrt(bestsqr);
     }
-
-
 
 }
