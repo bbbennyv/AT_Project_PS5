@@ -48,7 +48,7 @@ public class TouchPad : MonoBehaviour
         Vector3 boxpos = new Vector3(pos.x + delta.x * speed, pos.y + delta.y * -speed,pos.z);
         transform.position = cam.ScreenToWorldPoint(boxpos);
 
-        //pad.SetLightBarColor(new Color(transform.position.x,transform.position.y,100));
+        pad.SetLightBarColor(new Color(transform.position.x,transform.position.y,100));
         
 
         /*if(phase == TouchPhase.Began)
