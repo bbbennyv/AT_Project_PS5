@@ -5,9 +5,13 @@ using System;
 public class MineDeector : MonoBehaviour
 {
 
+    public bool HasNearest { get; private set; }
+    public float Closeness { get; private set; }
+    public Vector2 NearestMinePosition { get; private set; }
+
     public event Action OnMineTriggered;
     [SerializeField] AudioSource audioSource;
-    private float Maxdetectrange = 6f;
+    private float Maxdetectrange = 10f;
     private float triggerRadius = 1f;
 
     private Color farColour = Color.green;
@@ -47,21 +51,26 @@ public class MineDeector : MonoBehaviour
             triggered = false;
             audioSource.PlayOnGamepad(senseGamepad.slotIndex);
         }
+        Closeness = closeness;
     }
     private float GetNearestMine()
     {
         float bestsqr = float.MaxValue;
         Vector2 p = transform.position;
-
+        Vector2 bestPos = Vector2.zero;
         foreach (var mine in Mine.All)
         {
             Vector2 m = mine.transform.position;
             float sqr = (m - p).sqrMagnitude;
-            if (sqr < bestsqr)
+            if (sqr < bestsqr && sqr <= Maxdetectrange)
             {
                 bestsqr = sqr;
+                bestPos = m;
             }
         }
+        NearestMinePosition = bestPos;
+        HasNearest = bestsqr < float.MaxValue;
+        Debug.Log(HasNearest);
         return Mathf.Sqrt(bestsqr);
     }
 

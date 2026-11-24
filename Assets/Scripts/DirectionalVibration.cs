@@ -1,0 +1,66 @@
+using UnityEngine;
+using UnityEngine.InputSystem.PS5;
+using UnityEngine.Rendering;
+
+public class DirectionalVibration : MonoBehaviour
+{
+    [SerializeField] private MineDeector detector;
+    [SerializeField] private AudioSource vibrationSource;
+    [SerializeField] private float minVolume;
+    [SerializeField] private float maxVolume;
+    [SerializeField] private float panFadeDistance = 1f;
+
+    private TouchPad touchpad;
+    private DualSenseGamepad senseGamepad;
+    private float targetVolume;
+
+    private void Awake()
+    {
+        touchpad = GetComponent<TouchPad>();
+    }
+    // Update is called once per frame
+    void LateUpdate()
+    {
+        bool inRange = detector.HasNearest;
+        senseGamepad = touchpad.mainPad;
+        vibrationSource.gamepadSpeakerOutputType = GamepadSpeakerOutputType.Vibration;
+        if (!inRange)
+        {
+            float targetPan = GetTargetPan();
+
+
+            Debug.Log("HERE");
+            //vibrationSource.volume = 0f;
+            vibrationSource.panStereo = targetPan;
+            vibrationSource.PlayOnGamepad(senseGamepad.slotIndex);
+            vibrationSource.loop = true;
+
+            vibrationSource.panStereo = Mathf.Lerp(
+                vibrationSource.panStereo, targetPan, 0.1f);
+
+            float targetVolume = Mathf.Lerp(minVolume, maxVolume, detector.Closeness);
+
+            vibrationSource.volume = Mathf.Lerp(vibrationSource.volume, targetVolume, 0.1f);
+       /* }
+        else
+        {
+            vibrationSource.volume = Mathf.Lerp(vibrationSource.volume, 0f, 0.1f);
+
+                vibrationSource.Stop();
+                vibrationSource.volume = 0f;
+        }*/
+        }
+    }
+
+    private float GetTargetPan()
+    {
+        Vector2 toMine = detector.NearestMinePosition - (Vector2)transform.position;
+        float dist = toMine.magnitude;
+        Vector2 dir = dist > 0.0001f
+        ? toMine / dist
+        : Vector2.zero;
+
+        return dir.x * Mathf.Clamp01(dist / panFadeDistance);
+    }
+
+}
