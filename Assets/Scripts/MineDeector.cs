@@ -4,14 +4,14 @@ using System;
 
 public class MineDeector : MonoBehaviour
 {
-
+    public static MineDeector instance;
     public bool HasNearest { get; private set; }
     public float Closeness { get; private set; }
     public Vector2 NearestMinePosition { get; private set; }
 
     public event Action OnMineTriggered;
     [SerializeField] AudioSource audioSource;
-    private float Maxdetectrange = 10f;
+    private float Maxdetectrange = 5f;
     private float triggerRadius = 1f;
 
     private Color farColour = Color.green;
@@ -22,8 +22,9 @@ public class MineDeector : MonoBehaviour
     private void Awake()
     {
         touchpad = GetComponent<TouchPad>();
+        instance = this;
     }
-
+    
 
     private bool triggered;
 
@@ -32,7 +33,7 @@ public class MineDeector : MonoBehaviour
         senseGamepad = touchpad.mainPad;
         float nearest = GetNearestMine();
         float closeness = 1f - Mathf.Clamp01(nearest / Maxdetectrange);
-    
+
         Color c = Color.Lerp(farColour, nearColour, closeness);
 
         //Add colour changing logic via function
@@ -62,7 +63,7 @@ public class MineDeector : MonoBehaviour
         {
             Vector2 m = mine.transform.position;
             float sqr = (m - p).sqrMagnitude;
-            if (sqr < bestsqr && sqr <= Maxdetectrange)
+            if (sqr < bestsqr && sqr <= Maxdetectrange * Maxdetectrange)
             {
                 bestsqr = sqr;
                 bestPos = m;
@@ -72,6 +73,11 @@ public class MineDeector : MonoBehaviour
         HasNearest = bestsqr < float.MaxValue;
         Debug.Log(HasNearest);
         return Mathf.Sqrt(bestsqr);
+    }
+
+    public float GetMaxDetectRange()
+    {
+        return Maxdetectrange;
     }
 
 }

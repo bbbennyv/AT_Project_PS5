@@ -6,8 +6,8 @@ public class DirectionalVibration : MonoBehaviour
 {
     [SerializeField] private MineDeector detector;
     [SerializeField] private AudioSource vibrationSource;
-    [SerializeField] private float minVolume;
-    [SerializeField] private float maxVolume;
+    [SerializeField] private float minVolume = 0;
+    [SerializeField] private float maxVolume = 1;
     [SerializeField] private float panFadeDistance = 1f;
 
     private TouchPad touchpad;
@@ -24,7 +24,7 @@ public class DirectionalVibration : MonoBehaviour
         bool inRange = detector.HasNearest;
         senseGamepad = touchpad.mainPad;
         vibrationSource.gamepadSpeakerOutputType = GamepadSpeakerOutputType.Vibration;
-        if (!inRange)
+        if (inRange)
         {
             float targetPan = GetTargetPan();
 
@@ -32,25 +32,31 @@ public class DirectionalVibration : MonoBehaviour
             Debug.Log("HERE");
             //vibrationSource.volume = 0f;
             vibrationSource.panStereo = targetPan;
-            vibrationSource.PlayOnGamepad(senseGamepad.slotIndex);
-            vibrationSource.loop = true;
 
-            vibrationSource.panStereo = Mathf.Lerp(
-                vibrationSource.panStereo, targetPan, 0.1f);
+            /*vibrationSource.panStereo = Mathf.Lerp(
+                vibrationSource.panStereo, targetPan, 0.1f);*/
 
             float targetVolume = Mathf.Lerp(minVolume, maxVolume, detector.Closeness);
 
-            vibrationSource.volume = Mathf.Lerp(vibrationSource.volume, targetVolume, 0.1f);
-       /* }
-        else
-        {
-            vibrationSource.volume = Mathf.Lerp(vibrationSource.volume, 0f, 0.1f);
+            vibrationSource.volume = GetTargetVolume();
+            Debug.Log($"Distance: {Vector2.Distance(detector.NearestMinePosition, transform.position)} | Volume: {targetVolume}");
+            /* }
+             else
+             {
+                 vibrationSource.volume = Mathf.Lerp(vibrationSource.volume, 0f, 0.1f);
 
-                vibrationSource.Stop();
-                vibrationSource.volume = 0f;
-        }*/
+                     vibrationSource.Stop();
+                     vibrationSource.volume = 0f;
+             }*/
+        }
+        else if (!inRange)
+        {
+
+            vibrationSource.PlayOnGamepad(senseGamepad.slotIndex);
+            vibrationSource.loop = true;
         }
     }
+
 
     private float GetTargetPan()
     {
@@ -60,7 +66,20 @@ public class DirectionalVibration : MonoBehaviour
         ? toMine / dist
         : Vector2.zero;
 
-        return dir.x * Mathf.Clamp01(dist / panFadeDistance);
+        return dir.x;
+
     }
 
+    private float GetTargetVolume()
+    {
+        Vector2 toMine = detector.NearestMinePosition - (Vector2)transform.position;
+        float dist = toMine.magnitude;
+
+        float detectionRange = MineDeector.instance.GetMaxDetectRange();
+
+        float t = 1f - (dist / detectionRange);
+        float vol = Mathf.Lerp(0.2f, 0.9f, t);
+
+        return vol;
+    }
 }
