@@ -71,7 +71,7 @@ public class MineDeector : MonoBehaviour
         }
         NearestMinePosition = bestPos;
         HasNearest = bestsqr < float.MaxValue;
-        Debug.Log(HasNearest);
+        //Debug.Log(HasNearest);
         return Mathf.Sqrt(bestsqr);
     }
 

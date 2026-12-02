@@ -29,7 +29,7 @@ public class DirectionalVibration : MonoBehaviour
             float targetPan = GetTargetPan();
 
 
-            Debug.Log("HERE");
+            //Debug.Log("HERE");
             //vibrationSource.volume = 0f;
             vibrationSource.panStereo = targetPan;
 
@@ -39,7 +39,7 @@ public class DirectionalVibration : MonoBehaviour
             float targetVolume = Mathf.Lerp(minVolume, maxVolume, detector.Closeness);
 
             vibrationSource.volume = GetTargetVolume();
-            Debug.Log($"Distance: {Vector2.Distance(detector.NearestMinePosition, transform.position)} | Volume: {targetVolume}");
+            //Debug.Log($"Distance: {Vector2.Distance(detector.NearestMinePosition, transform.position)} | Volume: {targetVolume}");
             /* }
              else
              {
