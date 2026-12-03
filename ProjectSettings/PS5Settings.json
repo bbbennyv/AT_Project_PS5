@@ -40,7 +40,7 @@
         "keepPackageFiles": true,
         "buildSubtarget": 1,
         "hardwareTarget": 1,
-        "sdkOverride": "",
+        "sdkOverride": "D:/SCE/Prospero SDKs/14.000",
         "saveDataImagePath": "",
         "configFileParsed": false,
         "operatingSystemCanDisableSplashScreen": true,
