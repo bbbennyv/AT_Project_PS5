@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem.PS5;
 
@@ -23,28 +24,32 @@ public class AdaptiveTriggers : MonoBehaviour
     {
         senseGamepad = touchpad.mainPad;
 
-        var effect = new TriggerEffectParam(TriggerEffectMask.L2 | TriggerEffectMask.R2);
 
-        
-
-
-        if(NearestMineDistance() <= disarmRange)
+        if (NearestMineDistance() <= disarmRange)
         {
-            effect.right.mode = TriggerEffectMode.Weapon;
-            effect.right.weapon.startPosition = 2;
-            effect.right.weapon.endPosition = 8;
-            effect.right.weapon.strength = 8;
-            senseGamepad.SetTriggerEffect(effect);
+            TriggerEffect(senseGamepad, 8);
         }
         else
         {
-            effect.right.weapon.strength = 0;
-            senseGamepad.SetTriggerEffect(effect);
-
+            TriggerEffect(senseGamepad, 0);
         }
 
     }
 
+    private void TriggerEffect(DualSenseGamepad pad,int strength,int startPos = 2,int endPos = 8)
+    {
+        if (pad != null)
+        {    
+            var effect = new TriggerEffectParam(TriggerEffectMask.L2 | TriggerEffectMask.R2);
+            effect.right.mode = TriggerEffectMode.Weapon;
+
+            effect.right.weapon.strength = (byte)strength;
+            effect.right.weapon.startPosition = (byte)startPos;
+            effect.right.weapon.endPosition = (byte)endPos;
+        
+            pad.SetTriggerEffect(effect);
+        }
+    }
 
     private float NearestMineDistance()
     {

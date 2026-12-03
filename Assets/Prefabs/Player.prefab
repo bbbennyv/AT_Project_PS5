@@ -272,8 +272,8 @@ GameObject:
   - component: {fileID: 6271436537090069407}
   - component: {fileID: 6662990132168970091}
   - component: {fileID: 8287730173317469914}
-  - component: {fileID: 2590440541871424320}
   - component: {fileID: 6766429474927179030}
+  - component: {fileID: 2590440541871424320}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -403,20 +403,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MineDeector
   audioSource: {fileID: 5501969323954042460}
---- !u!114 &2590440541871424320
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5850664158516938345}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a229d5b29712e2f4194f8c7839696b13, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::AdaptiveTriggers
-  detector: {fileID: 8287730173317469914}
-  disarmRange: 2
 --- !u!114 &6766429474927179030
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -434,3 +420,17 @@ MonoBehaviour:
   minVolume: 50
   maxVolume: 100
   panFadeDistance: 1
+--- !u!114 &2590440541871424320
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5850664158516938345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a229d5b29712e2f4194f8c7839696b13, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AdaptiveTriggers
+  detector: {fileID: 8287730173317469914}
+  disarmRange: 2
