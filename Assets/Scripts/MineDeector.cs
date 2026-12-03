@@ -24,20 +24,23 @@ public class MineDeector : MonoBehaviour
         touchpad = GetComponent<TouchPad>();
         instance = this;
     }
-    
 
+    private void Start()
+    {
+        senseGamepad = GamePad.instance.GetPad();
+
+    }
     private bool triggered;
 
     private void LateUpdate()
     {
-        senseGamepad = touchpad.mainPad;
         float nearest = GetNearestMine();
         float closeness = 1f - Mathf.Clamp01(nearest / Maxdetectrange);
 
         Color c = Color.Lerp(farColour, nearColour, closeness);
 
         //Add colour changing logic via function
-        senseGamepad.SetLightBarColor(c);
+        GamePad.instance.GetPad().SetLightBarColor(c);
         audioSource.gamepadSpeakerOutputType = GamepadSpeakerOutputType.Vibration;
         audioSource.panStereo = 0f;
         //SetColourLightBar(c);
@@ -50,7 +53,7 @@ public class MineDeector : MonoBehaviour
         else if (nearest > triggerRadius)
         {
             triggered = false;
-            audioSource.PlayOnGamepad(senseGamepad.slotIndex);
+            audioSource.PlayOnGamepad(GamePad.instance.GetPad().slotIndex);
         }
         Closeness = closeness;
     }

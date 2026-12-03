@@ -98,7 +98,7 @@ namespace UnityEngine.InputSystem.PS5.ControllerSample
                     ""name"": ""Press Triangle"",
                     ""type"": ""Button"",
                     ""id"": ""373737f7-216b-4589-b0d0-f7a451209fb5"",
-                    ""expectedControlType"": ""Button"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": true
@@ -262,7 +262,7 @@ namespace UnityEngine.InputSystem.PS5.ControllerSample
                     ""id"": ""09394738-6b8e-4093-bc8e-4a23bc7d122e"",
                     ""expectedControlType"": ""Axis"",
                     ""processors"": """",
-                    ""interactions"": """",
+                    ""interactions"": ""Press(pressPoint=0.9)"",
                     ""initialStateCheck"": true
                 },
                 {

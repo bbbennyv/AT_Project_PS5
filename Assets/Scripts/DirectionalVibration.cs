@@ -18,11 +18,17 @@ public class DirectionalVibration : MonoBehaviour
     {
         touchpad = GetComponent<TouchPad>();
     }
+
+    private void Start()
+    {
+        senseGamepad = GamePad.instance.GetPad();
+
+    }
+
     // Update is called once per frame
     void LateUpdate()
     {
         bool inRange = detector.HasNearest;
-        senseGamepad = touchpad.mainPad;
         vibrationSource.gamepadSpeakerOutputType = GamepadSpeakerOutputType.Vibration;
         if (inRange)
         {
@@ -52,7 +58,7 @@ public class DirectionalVibration : MonoBehaviour
         else if (!inRange)
         {
 
-            vibrationSource.PlayOnGamepad(senseGamepad.slotIndex);
+            vibrationSource.PlayOnGamepad(GamePad.instance.GetPad().slotIndex);
             vibrationSource.loop = true;
         }
     }
