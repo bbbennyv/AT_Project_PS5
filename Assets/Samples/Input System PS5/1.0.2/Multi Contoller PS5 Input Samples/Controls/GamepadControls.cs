@@ -262,14 +262,14 @@ namespace UnityEngine.InputSystem.PS5.ControllerSample
                     ""id"": ""09394738-6b8e-4093-bc8e-4a23bc7d122e"",
                     ""expectedControlType"": ""Axis"",
                     ""processors"": """",
-                    ""interactions"": ""Press(pressPoint=0.9)"",
+                    ""interactions"": """",
                     ""initialStateCheck"": true
                 },
                 {
                     ""name"": ""Open Debug Menu"",
                     ""type"": ""Button"",
                     ""id"": ""2003f06d-9f19-42f4-ad54-2665ce8eecac"",
-                    ""expectedControlType"": ""Button"",
+                    ""expectedControlType"": """",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
@@ -631,7 +631,7 @@ namespace UnityEngine.InputSystem.PS5.ControllerSample
                 {
                     ""name"": """",
                     ""id"": ""4be9b103-808e-4ff4-b1c4-3472e8c8ce33"",
-                    ""path"": ""<PS5DualSenseGamepad>/rightTriggerButton"",
+                    ""path"": ""<PS5DualSenseGamepad>/rightTrigger"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": ""PS5"",

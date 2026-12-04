@@ -14,6 +14,7 @@ public class AdaptiveTriggers : MonoBehaviour
     private TouchPad touchpad;
     private DualSenseGamepad senseGamepad;
 
+    private bool isTriggered;
     
 
     private void Awake()
@@ -24,33 +25,38 @@ public class AdaptiveTriggers : MonoBehaviour
 
     private void Update()
     {
+
         if (NearestMineDistance() <= disarmRange)
         {
-            TriggerEffect(GamePad.instance.GetPad(), 8);
+            TriggerEffect(8);
         }
         else
         {
-            TriggerEffect(GamePad.instance.GetPad(), 0);
+            TriggerEffect();
         }
 
     }
 
     public void OnShoot(InputAction.CallbackContext input)
     {
-        float triggerValue = GamePad.instance.GetPad()
-       .rightTrigger.ReadValue();
-        Debug.Log($"Trigger value: {triggerValue}");
+        float triggerValue = input.canceled ? 0 : input.ReadValue<float>() ;
 
-        if (triggerValue >= 0.9f && input.performed)
+        if (triggerValue >= 0.7f)
         {
-            Debug.Log("SHOT!");
+            Fire();
         }
+
+        if (triggerValue >= 0.5f && !isTriggered)
+        {isTriggered = true; Fire(); }
+        else if (triggerValue < 0.2f)
+            isTriggered = false;
+        
 
     }
 
-    private void TriggerEffect(DualSenseGamepad pad,int strength,int startPos = 2,int endPos = 8)
+    private void TriggerEffect(int strength = 0,int startPos = 2,int endPos = 8)
     {
-        if (pad == null)
+        if (GamePad.instance.GetPad() == null)
             return; 
         var effect = new TriggerEffectParam(TriggerEffectMask.L2 | TriggerEffectMask.R2);
         effect.right.mode = TriggerEffectMode.Weapon;
@@ -59,7 +65,7 @@ public class AdaptiveTriggers : MonoBehaviour
         effect.right.weapon.startPosition = (byte)startPos;
         effect.right.weapon.endPosition = (byte)endPos;
         
-        pad.SetTriggerEffect(effect);
+        GamePad.instance.GetPad().SetTriggerEffect(effect);
         
     }
 
@@ -73,5 +79,14 @@ public class AdaptiveTriggers : MonoBehaviour
         return dist;
     }
 
+    private void Fire()
+    {
+        if (detector.HasNearest &&
+              detector.CurrentMineClosest != null &&
+              NearestMineDistance() <= disarmRange)
+        {
+            Destroy(detector.CurrentMineClosest.gameObject);
+        }
 
+    }
 }

@@ -17,6 +17,8 @@ public class MineDeector : MonoBehaviour
     private Color farColour = Color.green;
     private Color nearColour = Color.red;
 
+    public Mine CurrentMineClosest;
+
     private TouchPad touchpad;
     private DualSenseGamepad senseGamepad;
     private void Awake()
@@ -62,6 +64,7 @@ public class MineDeector : MonoBehaviour
         float bestsqr = float.MaxValue;
         Vector2 p = transform.position;
         Vector2 bestPos = Vector2.zero;
+        CurrentMineClosest = null;
         foreach (var mine in Mine.All)
         {
             Vector2 m = mine.transform.position;
@@ -70,6 +73,7 @@ public class MineDeector : MonoBehaviour
             {
                 bestsqr = sqr;
                 bestPos = m;
+                CurrentMineClosest = mine;        
             }
         }
         NearestMinePosition = bestPos;

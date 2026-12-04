@@ -29,7 +29,6 @@ public class TouchPad : MonoBehaviour
        // pad.SetLightBarColor(new Color(Mathf.Abs(Mathf.Sin(Time.deltaTime)),255, 23));
 
         PS5TouchControl touch0 = GamePad.instance.GetPad().touches[0];
-        PS5TouchControl touch1 = GamePad.instance.GetPad().touches[1];
 
         UnityEngine.TouchPhase phase = (UnityEngine.TouchPhase)touch0.phase;
 
