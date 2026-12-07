@@ -9,8 +9,9 @@ public class MineDeector : MonoBehaviour
     public float Closeness { get; private set; }
     public Vector2 NearestMinePosition { get; private set; }
 
-    public event Action OnMineTriggered;
+    public event Action<GameObject> OnMineTriggered;
     [SerializeField] AudioSource audioSource;
+    [SerializeField] AudioSource vibrationSource;
     private float Maxdetectrange = 5f;
     private float triggerRadius = 1f;
 
@@ -43,19 +44,23 @@ public class MineDeector : MonoBehaviour
 
         //Add colour changing logic via function
         GamePad.instance.GetPad().SetLightBarColor(c);
-        audioSource.gamepadSpeakerOutputType = GamepadSpeakerOutputType.Vibration;
+        audioSource.gamepadSpeakerOutputType = GamepadSpeakerOutputType.Speaker;
         audioSource.panStereo = 0f;
+        vibrationSource.gamepadSpeakerOutputType = GamepadSpeakerOutputType.Vibration;
+        vibrationSource.panStereo = 0f;
         //SetColourLightBar(c);
 
         if (nearest <= triggerRadius && !triggered)
         {
             triggered = true;
-            OnMineTriggered?.Invoke();
+            touchpad.canMove = false;
+            OnMineTriggered?.Invoke(this.gameObject);
         }
         else if (nearest > triggerRadius)
         {
             triggered = false;
             audioSource.PlayOnGamepad(GamePad.instance.GetPad().slotIndex);
+            vibrationSource.PlayOnGamepad(GamePad.instance.GetPad().slotIndex);
         }
         Closeness = closeness;
     }

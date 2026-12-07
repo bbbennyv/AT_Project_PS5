@@ -11,6 +11,8 @@ public class TouchPad : MonoBehaviour
     [SerializeField]private int speed = 300;
     [SerializeField]private MineDeector mineDetector;
     public DualSenseGamepad mainPad;
+
+    public bool canMove = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,6 +27,9 @@ public class TouchPad : MonoBehaviour
         {
             //box.SetActive(false);
         }
+
+        if (!canMove)
+            return;
 
        // pad.SetLightBarColor(new Color(Mathf.Abs(Mathf.Sin(Time.deltaTime)),255, 23));
 

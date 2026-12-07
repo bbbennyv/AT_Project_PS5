@@ -1,9 +1,11 @@
+using System.Collections;
 using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
     [SerializeField] private Mine minePrefab;
-
+    [SerializeField] private MineDeector mineDetector;
+    [SerializeField] GameObject playerspawner;
     [SerializeField] private bool debug;
 
     private void Update()
@@ -17,6 +19,22 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void OnEnable()
+    {
+        mineDetector.OnMineTriggered += RespawnPlayer;
+    }
+
+    private void OnDisable()
+    {
+        mineDetector.OnMineTriggered -= RespawnPlayer;
+
+    }
+
+
+    private void RespawnPlayer(GameObject player)
+    {
+        StartCoroutine(DelayRespawnPlayer(player));
+    }
 
     private void Spawn()
     {
@@ -26,5 +44,12 @@ public class GameManager : MonoBehaviour
         Debug.Log("SPAWNED");
     }
 
+    private IEnumerator DelayRespawnPlayer(GameObject player)
+    {
+        yield return new WaitForSeconds(2);
+        player.transform.position = playerspawner.transform.position;
+        player.GetComponent<TouchPad>().canMove = true;
 
+
+    }
 }
