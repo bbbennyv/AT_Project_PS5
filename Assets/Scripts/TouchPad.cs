@@ -11,26 +11,29 @@ public class TouchPad : MonoBehaviour
     [SerializeField]private int speed = 300;
     [SerializeField]private MineDeector mineDetector;
     public DualSenseGamepad mainPad;
+
+    public bool canMove = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         cam = Camera.main;
+        mainPad = GamePad.instance.GetPad();
     }
 
     // Update is called once per frame
     void Update()
     {
-        var pad = DualSenseGamepad.GetBySlotIndex(0);
-        if(pad != null)
+        if(mainPad != null)
         {
             //box.SetActive(false);
         }
-        mainPad = pad;
+
+        if (!canMove)
+            return;
 
        // pad.SetLightBarColor(new Color(Mathf.Abs(Mathf.Sin(Time.deltaTime)),255, 23));
 
-        PS5TouchControl touch0 = pad.touches[0];
-        PS5TouchControl touch1 = pad.touches[1];
+        PS5TouchControl touch0 = GamePad.instance.GetPad().touches[0];
 
         UnityEngine.TouchPhase phase = (UnityEngine.TouchPhase)touch0.phase;
 

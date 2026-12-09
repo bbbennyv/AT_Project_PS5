@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2864818677398273798}
   - component: {fileID: 9008740477365800030}
   - component: {fileID: 7055379463435448669}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Mine
   m_TagString: Mine
   m_Icon: {fileID: 0}
@@ -53,7 +53,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 0.2916777
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &7055379463435448669
 MonoBehaviour:
@@ -79,13 +79,13 @@ GameObject:
   - component: {fileID: 942700679849594030}
   - component: {fileID: 4500253021402412186}
   - component: {fileID: 3497762317003007944}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Sphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2878601119285176547
 Transform:
   m_ObjectHideFlags: 0
